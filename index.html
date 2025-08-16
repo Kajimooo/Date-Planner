@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date Planner — Start</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>Date on the 18th evening? &#128517;</h1>
+        <a href="result.html">See results</a>
+      </div>
+      <h2>There'll be choices soooooo... Indecisiveness = No date</h2>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="yesBtn">Yes</button>
+        <button class="btn btn-secondary" id="noBtn">No</button>
+      </div>
+      <p class="footer-note">Your picks will be saved so we can both see them later.</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { setChoice, submitDecline } from './app.js';
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    yesBtn.addEventListener("click", () => {
+      setChoice("firstChoice", "yes");
+      window.location.href = "movie-anime.html";
+    });
+
+    noBtn.addEventListener("click", () => {
+      setChoice("firstChoice", "no");
+
+      // Firestore submission without blocking redirect
+      submitDecline().catch(err => console.error(err));
+
+      // Immediate redirect after submitting
+      window.location.href = "cryingcat.html";
+    });
+  </script>
+</body>
+</html>

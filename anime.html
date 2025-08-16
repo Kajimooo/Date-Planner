@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick an Anime 🎌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>Pick an Anime 🎌</h1>
+        <a href="result.html">See results</a>
+      </div>
+      <div class="options">
+        <div class="option" data-title="Charlotte">
+          <img src="assets/Charlotte.jpg" alt="Charlotte">
+          <span>Charlotte</span>
+        </div>
+        <div class="option" data-title="Made in Abyss">
+          <img src="assets/Abyss.jpg" alt="Made in Abyss">
+          <span>Made in Abyss</span>
+        </div>
+        <div class="option" data-title="To Your Eternity">
+          <img src="assets/Eternity.jpg" alt="To Your Eternity">
+          <span>To Your Eternity</span>
+        </div>
+        <div class="option" data-title="Talentless Nana">
+          <img src="assets/Nana.jpg" alt="Talentless Nana">
+          <span>Talentless Nana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { setChoice } from './app.js';
+
+    // click handler for all options
+    document.querySelectorAll(".option").forEach(el => {
+      el.addEventListener("click", () => {
+        const title = el.dataset.title; // get anime title from data attribute
+        setChoice("selection", title);
+        location.href = "food.html";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>What are we eating?</h1>
+        <a href="result.html">See results</a>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="pizzaBtn">🍕 Pizza</button>
+        <button class="btn btn-secondary" id="sushiBtn">🍣 Sushi</button>
+      </div>
+      <p class="footer-note">We’ll save your picks and show the plan next.</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { setChoice, submitPlan } from './app.js';
+
+    async function pick(food) {
+      setChoice("food", food);
+      const id = await submitPlan();
+      window.location.href = "result.html?id=" + encodeURIComponent(id);
+    }
+
+    document.getElementById("pizzaBtn").addEventListener("click", () => pick("pizza"));
+    document.getElementById("sushiBtn").addEventListener("click", () => pick("sushi"));
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Date Plan Results</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module">
+    import { fetchLatest, fetchById, planToText, tsToString } from './app.js';
+
+    function getParam(name) {
+      const url = new URL(location.href);
+      return url.searchParams.get(name);
+    }
+
+    function renderOne(container, p) {
+      const div = document.createElement('div');
+      div.className = 'option';
+      div.innerHTML = '<strong>' + planToText(p) + '</strong><br><span style="color:#6b7280;font-size:12px;">' + tsToString(p) + '</span>';
+      container.appendChild(div);
+    }
+
+    async function init() {
+      const container = document.getElementById('results');
+      const id = getParam('id');
+      if (id) {
+        const one = await fetchById(id);
+        if (one) renderOne(container, one);
+        else container.innerHTML = '<div class="option">Could not find this plan.</div>';
+      } else {
+        const items = await fetchLatest(10);
+        if (items.length === 0) {
+          container.innerHTML = '<div class="option">No plans yet — make one?</div>';
+        } else {
+          items.forEach(p => renderOne(container, p));
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>Happy 7th Monthsarry. I love you 💙</h1>
+        <a href="index.html">Back to start</a>
+      </div>
+      <div id="results" class="options"></div>
+      <p class="footer-note">Hanap tayo ng oorderan sa fb if wala yung food options sa foodpanda.</p>
+    </div>
+  </div>
+</body>
+</html>

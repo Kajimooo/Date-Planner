@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick a Movie 🍿</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>Pick a Movie 🍿</h1>
+        <a href="result.html">See results</a>
+      </div>
+      <div class="options">
+        <div class="option" data-title="Thunderbolt">
+          <img src="assets/thunderbolt.jpg" alt="Thunderbolt">
+          <span>Thunderbolt</span>
+        </div>
+        <div class="option" data-title="Top Gun: Maverick">
+          <img src="assets/top-gun.jpg" alt="Top Gun: Maverick">
+          <span>Top Gun: Maverick</span>
+        </div>
+        <div class="option" data-title="NE ZHA">
+          <img src="assets/ne-zha.jpg" alt="NE ZHA">
+          <span>NE ZHA</span>
+        </div>
+        <div class="option" data-title="Good Will Hunting">
+          <img src="assets/good-will-hunting.jpg" alt="Good Will Hunting">
+          <span>Good Will Hunting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { setChoice } from './app.js';
+
+    // click handler for all options
+    document.querySelectorAll(".option").forEach(el => {
+      el.addEventListener("click", () => {
+        const title = el.dataset.title; // get movie title from data attribute
+        setChoice("selection", title);
+        location.href = "food.html";
+      });
+    });
+  </script>
+</body>
+</html>

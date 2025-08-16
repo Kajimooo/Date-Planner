@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie or Anime?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>What are we watching?</h1>
+        <a href="result.html">See results</a>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="movieBtn">🎬 Movie</button>
+        <button class="btn btn-secondary" id="animeBtn">🎌 Anime</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { setChoice } from './app.js';
+
+    document.getElementById("movieBtn").addEventListener("click", () => {
+      setChoice("category","movie");
+      location.href = "movie.html";
+    });
+
+    document.getElementById("animeBtn").addEventListener("click", () => {
+      setChoice("category","anime");
+      location.href = "anime.html";
+    });
+  </script>
+</body>
+</html>
